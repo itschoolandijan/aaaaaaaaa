@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRAVEL TO UZBEKISTAN — O'zbekiston bo'ylab interaktiv sayohat</title>
+    <meta
+      name="description"
+      content="TRAVEL TO UZBEKISTAN — Interactive tourism guide covering all 14 regions, Republic of Karakalpakstan, cities, districts, historical monuments, and official statistics."
+    />
+    <meta property="og:title" content="TRAVEL TO UZBEKISTAN" />
+    <meta
+      property="og:description"
+      content="Explore every region, city, district, and landmark of Uzbekistan with an interactive GeoJSON map and real photography."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Editorial & Geometric Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local Leaflet & Chart.js Libraries -->
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Top Navigation Header (3-Zone Contract) -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#home" class="brand-wordmark" data-i18n="brand">TRAVEL TO UZBEKISTAN</a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link" data-i18n="navHome">Bosh sahifa</a>
+          <a href="#map" class="nav-link" data-i18n="navMap">Xarita</a>
+          <a href="#regions" class="nav-link" data-i18n="navRegions">Viloyatlar</a>
+          <a href="#cities" class="nav-link" data-i18n="navCities">Shaharlar</a>
+          <a href="#about" class="nav-link" data-i18n="navAbout">Mamlakat haqida</a>
+          <a href="#contact" class="nav-link" data-i18n="navContact">Aloqa</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switcher" role="group" aria-label="Language selector">
+            <button type="button" class="lang-btn is-active" data-lang="uz" aria-pressed="true">UZ</button>
+            <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link" data-i18n="navHome">Bosh sahifa</a>
+          <a href="#map" class="mobile-nav-link" data-i18n="navMap">Xarita</a>
+          <a href="#regions" class="mobile-nav-link" data-i18n="navRegions">Viloyatlar</a>
+          <a href="#cities" class="mobile-nav-link" data-i18n="navCities">Shaharlar</a>
+          <a href="#about" class="mobile-nav-link" data-i18n="navAbout">Mamlakat haqida</a>
+          <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Aloqa</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Hero Section -->
+      <section class="hero-section" id="home">
+        <div class="hero-media">
+          <img
+            id="heroBgImage"
+            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/RegistanSquare_Samarkand.jpg/1280px-RegistanSquare_Samarkand.jpg"
+            alt="Registan Square in Samarkand, Uzbekistan"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-content">
+          <p class="hero-kicker" data-i18n="heroKicker">Buyuk Ipak yo'li yuragi · Markaziy Osiyo</p>
+          <h1 class="hero-title" data-i18n="heroTitle">O'ZBEKISTONGA XUSH KELIBSIZ</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">MAMLAKATIMIZ GO'ZALLIGINI KASHF ETING</p>
+          <p class="hero-lead" data-i18n="heroLead">
+            Qadimiy Samarqand va Buxoro obidalaridan tortib, Farg'ona vodiysi bog'lari, Tyan-Shan tog'lari hamda Qoraqalpog'istonning betakror cho'l qal'alarigacha — butun O'zbekiston bo'ylab interaktiv sayohat qiling.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#map" class="btn-primary" id="exploreUzbekistanBtn" data-i18n="heroCta">O'zbekistonni kashf eting</a>
+            <a href="#attractions" class="btn-outline-light" data-i18n="heroSecondary">Diqqatga sazovor joylar</a>
+          </div>
+          <div class="hero-photo-caption">
+            <span data-i18n="heroPhotoCredit">Foto</span>:
+            <span id="heroPhotoName">Registan Square, Samarkand</span> ·
+            <a
+              id="heroPhotoSource"
+              href="https://commons.wikimedia.org/wiki/File:RegistanSquare_Samarkand.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Wikimedia Commons</a
+            >
+          </div>
+        </div>
+
+        <!-- National Quick Metrics Strip -->
+        <div class="hero-stats-band">
+          <div class="container hero-stats-grid">
+            <div class="hero-stat-item">
+              <div class="hero-stat-value tabular-nums" data-i18n="statRegionsValue">14</div>
+              <div class="hero-stat-label" data-i18n="statRegionsLabel">Ma'muriy birliklar</div>
+              <div class="hero-stat-meta" data-i18n="statRegionsMeta">12 viloyat · Qoraqalpog'iston · Toshkent sh.</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-value tabular-nums" data-i18n="statPopValue">36 799 800</div>
+              <div class="hero-stat-label" data-i18n="statPopLabel">Doimiy aholi (2024)</div>
+              <div class="hero-stat-meta" data-i18n="statPopMeta">Manba: O'zbekiston Statistika agentligi (stat.uz)</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-value tabular-nums" data-i18n="statAreaValue">448 978 km²</div>
+              <div class="hero-stat-label" data-i18n="statAreaLabel">Umumiy maydon</div>
+              <div class="hero-stat-meta" data-i18n="statAreaMeta">Kvadrat kilometrda rasmiy hudud</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-value tabular-nums" data-i18n="statDistrictsValue">200+</div>
+              <div class="hero-stat-label" data-i18n="statDistrictsLabel">Tuman va shaharlar</div>
+              <div class="hero-stat-meta" data-i18n="statDistrictsMeta">To'liq ma'muriy xarita va ma'lumotlar</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architectural Girih Pattern Divider -->
+      <div class="girih-divider" aria-hidden="true"></div>
+
+      <!-- 2. Interactive Map & Administrative Explorer -->
+      <section class="section map-section" id="map">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker" data-i18n="mapSectionKicker">Interaktiv geografik xarita</p>
+            <h2 class="section-title" data-i18n="mapSectionTitle">O'zbekistonning barcha hududlarini xaritada o'rganing</h2>
+            <p class="section-desc" data-i18n="mapSectionDesc">
+              Istalgan viloyat, Qoraqalpog'iston Respublikasi, shahar yoki tumanni bosing. Chegaralar GeoJSON rasmiy ma'muriy ma'lumotlari asosida ko'rsatilgan.
+            </p>
+          </div>
+
+          <!-- Search & Filter Control Bar -->
+          <div class="search-toolbar reveal" role="search">
+            <div class="search-input-wrap">
+              <label for="globalSearchInput" class="sr-only" data-i18n="searchPlaceholder">Search</label>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input
+                type="search"
+                id="globalSearchInput"
+                class="search-input"
+                placeholder="Viloyat, shahar, tuman yoki obida qidirish..."
+                autocomplete="off"
+              />
+              <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search" hidden>×</button>
+              <div id="searchResultsDropdown" class="search-dropdown" role="listbox" hidden></div>
+            </div>
+
+            <div class="search-filters">
+              <select id="regionFilterSelect" class="filter-select" aria-label="Filter by region">
+                <option value="all" data-i18n="filterAllRegions">Barcha hududlar</option>
+              </select>
+
+              <select id="typeFilterSelect" class="filter-select" aria-label="Filter by type">
+                <option value="all" data-i18n="filterAllTypes">Barcha turlar</option>
+                <option value="region" data-i18n="filterTypeRegion">Viloyatlar</option>
+                <option value="city" data-i18n="filterTypeCity">Shaharlar</option>
+                <option value="district" data-i18n="filterTypeDistrict">Tumanlar</option>
+                <option value="attraction" data-i18n="filterTypeAttraction">Obidalar</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Map + Information Panel Workspace -->
+          <div class="map-workspace">
+            <div class="map-canvas-column">
+              <!-- Map Controls Bar -->
+              <div class="map-controls-bar">
+                <div class="map-layer-toggles" role="group" aria-label="Map layers">
+                  <button type="button" class="map-toggle-btn is-active" id="toggleRegionsLayer" aria-pressed="true" data-i18n="mapLayerRegions">
+                    Viloyatlar
+                  </button>
+                  <button type="button" class="map-toggle-btn" id="toggleDistrictsLayer" aria-pressed="false" data-i18n="mapLayerDistricts">
+                    Tuman chegaralari
+                  </button>
+                  <button type="button" class="map-toggle-btn is-active" id="toggleMarkersLayer" aria-pressed="true" data-i18n="mapLayerMarkers">
+                    Shahar va obidalar
+                  </button>
+                  <button type="button" class="map-toggle-btn is-active" id="toggleLabelsLayer" aria-pressed="true" data-i18n="mapToggleLabels">
+                    Nomlar
+                  </button>
+                </div>
+
+                <div class="map-zoom-controls">
+                  <button type="button" class="map-icon-btn" id="mapZoomInBtn" aria-label="Zoom In" title="Zoom In">+</button>
+                  <button type="button" class="map-icon-btn" id="mapZoomOutBtn" aria-label="Zoom Out" title="Zoom Out">−</button>
+                  <button type="button" class="map-reset-btn" id="mapResetBtn" data-i18n="mapReset">Xaritani tiklash</button>
+                </div>
+              </div>
+
+              <!-- Leaflet Map Element -->
+              <div class="map-container-frame">
+                <div id="uzbekistanMap" data-testid="uzbekistan-map" aria-label="Interactive map of Uzbekistan"></div>
+                <div class="map-loading-overlay" id="mapLoadingOverlay">
+                  <span>GeoJSON...</span>
+                </div>
+              </div>
+
+              <!-- Quick Region Legend Strip -->
+              <div class="map-region-strip" id="mapRegionStrip" aria-label="Regions quick jump"></div>
+            </div>
+
+            <!-- Interactive Region / City / District Information Panel -->
+            <aside class="map-info-panel" id="mapInfoPanel" aria-live="polite">
+              <!-- Dynamically populated by script.js -->
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Republic of Karakalpakstan Special Section -->
+      <section class="section karakalpakstan-section" id="karakalpakstan">
+        <div class="container">
+          <div class="kk-layout reveal">
+            <div class="kk-intro">
+              <p class="section-kicker" data-i18n="kkKicker">Maxsus bo'lim · Avtonom Respublika</p>
+              <h2 class="section-title" data-i18n="kkTitle">Qoraqalpog'iston Respublikasi</h2>
+              <p class="kk-subtitle" data-i18n="kkSubtitle">Orol dengizi, Savitskiy muzeyi va qadimiy Xorazm qal'alari diyori</p>
+              <p class="kk-prose" id="kkProse"></p>
+
+              <div class="kk-stats-grid">
+                <div class="kk-stat">
+                  <span class="kk-stat-label" data-i18n="panelCenter">Ma'muriy markaz</span>
+                  <strong id="kkCapitalVal">Nukus</strong>
+                </div>
+                <div class="kk-stat">
+                  <span class="kk-stat-label" data-i18n="panelPopulation">Aholisi</span>
+                  <strong class="tabular-nums" id="kkPopVal">2 002 700 (2024)</strong>
+                </div>
+                <div class="kk-stat">
+                  <span class="kk-stat-label" data-i18n="panelArea">Maydoni</span>
+                  <strong class="tabular-nums" id="kkAreaVal">166 600 km²</strong>
+                </div>
+                <div class="kk-stat">
+                  <span class="kk-stat-label" data-i18n="panelDistrictsCount">Tumanlar soni</span>
+                  <strong class="tabular-nums" id="kkDistrictCountVal">16</strong>
+                </div>
+              </div>
+
+              <div class="kk-culture-block">
+                <h3 data-i18n="kkCultureTitle">Qoraqalpoq madaniyati va an'analari</h3>
+                <p id="kkCultureText"></p>
+              </div>
+
+              <div class="kk-actions">
+                <button type="button" class="btn-primary" id="kkExploreMapBtn" data-i18n="kkExploreMap">
+                  Qoraqalpog'istonni xaritada ochish
+                </button>
+              </div>
+            </div>
+
+            <div class="kk-gallery-grid" id="kkGalleryGrid">
+              <!-- Populated with verified Wikimedia Commons photos of Savitsky Museum, Moynaq/Aral Sea, Mizdakhan, Ayaz-Kala -->
+            </div>
+          </div>
+
+          <div class="kk-districts-panel reveal">
+            <h3 class="kk-subheading" data-i18n="kkDistrictsTitle">Nukus shahri va barcha 16 ta tuman</h3>
+            <div class="kk-districts-grid" id="kkDistrictsGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Tourist Attractions Section -->
+      <section class="section attractions-section" id="attractions">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="section-kicker" data-i18n="attrKicker">UNESCO merosi va tabiat mo'jizalari</p>
+              <h2 class="section-title" data-i18n="attrTitle">Mashhur sayyohlik maskanlari</h2>
+              <p class="section-desc" data-i18n="attrDesc">
+                Samarqandning moviy gumbazlaridan Chimyon tog'lari va Orol sohiligacha bo'lgan eng sara manzillar.
+              </p>
+            </div>
+            <div class="category-tabs" id="attractionCategoryTabs" role="tablist" aria-label="Attraction category filter">
+              <button type="button" class="tab-btn is-active" data-cat="all" data-i18n="attrAllCategories">Barchasi</button>
+              <button type="button" class="tab-btn" data-cat="architecture" data-i18n="attrCatArchitecture">Me'morchilik</button>
+              <button type="button" class="tab-btn" data-cat="heritage" data-i18n="attrCatHeritage">Tarixiy meros</button>
+              <button type="button" class="tab-btn" data-cat="nature" data-i18n="attrCatNature">Tabiat</button>
+              <button type="button" class="tab-btn" data-cat="museum" data-i18n="attrCatMuseum">Muzey va madaniyat</button>
+            </div>
+          </div>
+
+          <div class="attractions-grid" id="attractionsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 5. Official Regional Statistics (Chart.js) & Regions Directory -->
+      <section class="section regions-section" id="regions">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="section-kicker" data-i18n="regionsKicker">14 ta ma'muriy hudud</p>
+              <h2 class="section-title" data-i18n="regionsTitle">Viloyatlar va hududlar katalogi</h2>
+              <p class="section-desc" data-i18n="regionsDesc">
+                Har bir viloyatning aholisi, maydoni, tumanlari va madaniy merosini ko'rish uchun kartochkani bosing.
+              </p>
+            </div>
+            <div class="category-tabs" role="group" aria-label="Statistics chart metric">
+              <button type="button" class="tab-btn is-active" id="chartModePopBtn" data-i18n="statsModePop">Aholi soni (2024)</button>
+              <button type="button" class="tab-btn" id="chartModeAreaBtn" data-i18n="statsModeArea">Maydoni (km²)</button>
+            </div>
+          </div>
+
+          <!-- Chart.js Official Statistics Panel -->
+          <div class="stats-chart-card reveal">
+            <div class="stats-chart-header">
+              <div>
+                <h3 data-i18n="statsTitle">Hududlar bo'yicha rasmiy statistika</h3>
+                <p data-i18n="statsDesc">O'zbekiston Respublikasi Prezidenti huzuridagi Statistika agentligi (stat.uz, 2024) ma'lumotlari asosida.</p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="uzbekistanStatsChart" aria-label="Uzbekistan regional statistics chart"></canvas>
+            </div>
+          </div>
+
+          <!-- 14 Regions Grid -->
+          <div class="regions-grid" id="regionsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 6. Cities Explorer Section -->
+      <section class="section cities-section" id="cities">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="section-kicker" data-i18n="citiesKicker">Tarixiy va zamonaviy markazlar</p>
+              <h2 class="section-title" data-i18n="citiesTitle">O'zbekiston shaharlari</h2>
+              <p class="section-desc" data-i18n="citiesDesc">
+                Har bir shaharni bosib, uning muzeylari, mehmonxonalari, an'analari va foto galereyasini ko'ring.
+              </p>
+            </div>
+            <div>
+              <select id="cityRegionFilter" class="filter-select" aria-label="Filter cities by region">
+                <option value="all" data-i18n="filterAllRegions">Barcha hududlar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cities-grid" id="citiesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 7. About Uzbekistan -->
+      <section class="section about-section" id="about">
+        <div class="container">
+          <div class="about-grid reveal">
+            <div class="about-narrative">
+              <p class="section-kicker" data-i18n="aboutKicker">Ipak yo'li merosi</p>
+              <h2 class="section-title" data-i18n="aboutTitle">Nima uchun O'zbekistonga sayohat qilish kerak?</h2>
+              <p class="about-lead" data-i18n="aboutText1"></p>
+              <p class="about-body" data-i18n="aboutText2"></p>
+            </div>
+            <div class="about-pillars" id="aboutPillars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Contact Section -->
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-layout reveal">
+            <div class="contact-info">
+              <p class="section-kicker" data-i18n="contactKicker">Sayohatingizni rejalashtiring</p>
+              <h2 class="section-title" data-i18n="contactTitle">Biz bilan bog'laning</h2>
+              <p class="section-desc" data-i18n="contactDesc">
+                Yo'nalish, shahar yoki mintaqaviy sayohat bo'yicha savollaringiz bormi? Xabar yuboring.
+              </p>
+            </div>
+
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contactNameInput" data-i18n="contactName">Ismingiz</label>
+                  <input type="text" id="contactNameInput" name="name" required />
+                  <span class="field-error" id="contactNameError" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label for="contactEmailInput" data-i18n="contactEmail">Elektron pochta</label>
+                  <input type="email" id="contactEmailInput" name="email" required />
+                  <span class="field-error" id="contactEmailError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contactRegionSelect" data-i18n="contactRegion">Qiziqtirgan hudud</label>
+                <select id="contactRegionSelect" name="region"></select>
+              </div>
+
+              <div class="form-field">
+                <label for="contactMessageInput" data-i18n="contactMessage">Xabar matni</label>
+                <textarea id="contactMessageInput" name="message" rows="4" required></textarea>
+                <span class="field-error" id="contactMessageError" role="alert"></span>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn-primary" data-i18n="contactSubmit">Xabarni yuborish</button>
+                <p class="form-success" id="contactSuccessMsg" role="status" hidden data-i18n="contactSuccess"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-wordmark" data-i18n="brand">TRAVEL TO UZBEKISTAN</span>
+          <p class="footer-note" data-i18n="footerNote"></p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#home" data-i18n="navHome">Bosh sahifa</a>
+          <a href="#map" data-i18n="navMap">Xarita</a>
+          <a href="#regions" data-i18n="navRegions">Viloyatlar</a>
+          <a href="#cities" data-i18n="navCities">Shaharlar</a>
+          <a href="#about" data-i18n="navAbout">Mamlakat haqida</a>
+          <a href="#contact" data-i18n="navContact">Aloqa</a>
+          <a
+            href="/travel-to-uzbekistan.zip"
+            download="travel-to-uzbekistan.zip"
+            class="footer-download-link"
+            id="downloadZipBtn"
+            data-i18n="downloadZip"
+          >
+            Kodni yuklab olish (ZIP)
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- City / Attraction Detail Modal -->
+    <dialog id="detailModal" class="detail-modal" aria-labelledby="modalTitle">
+      <div class="modal-shell">
+        <div class="modal-top-bar">
+          <p class="modal-kicker" id="modalKicker"></p>
+          <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">×</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </dialog>
+
+    <script src="/vendor/leaflet.js"></script>
+    <script src="/vendor/chart.umd.min.js"></script>
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
